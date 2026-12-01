@@ -115,7 +115,9 @@ const cta = () => `<aside class="cta">
 
 function layout({ path, title, desc, body, jsonld = [], noindex = false, og = "og.png", type = "website", fullTitle }) {
   const url = abs(path);
-  const t = fullTitle ?? `${title} | ${sitio.marca}`;
+  // La marca solo se añade si cabe: Google corta los títulos largos con "…".
+  const conMarca = `${title} | ${sitio.marca}`;
+  const t = fullTitle ?? (conMarca.length <= 65 ? conMarca : title);
   const html = `<!doctype html>
 <html lang="es">
 <head>
